@@ -1,28 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+
 import { useAuth } from "@/hooks";
 import { Button } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme";
 import { LanguageSwitcherCompact } from "@/components/language-switcher";
-import { APP_NAME, ROUTES } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import { LogOut, Menu, ChevronLeft, ChevronRight, LayoutDashboard, MessageSquare, Database, UserCircle } from "lucide-react";
+import { ROUTES } from "@/lib/constants";
+import { LogOut, Menu, ChevronLeft, ChevronRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui";
 import { useSidebarStore } from "@/stores";
-
-const adminNavItems = [
-  { name: "Dashboard", href: ROUTES.DASHBOARD, icon: LayoutDashboard, adminOnly: true },
-  { name: "Chat", href: ROUTES.CHAT, icon: MessageSquare, adminOnly: false },
-  { name: "Knowledge Base", href: ROUTES.RAG, icon: Database, adminOnly: true },
-  { name: "Profile", href: ROUTES.PROFILE, icon: UserCircle, adminOnly: false },
-];
 
 export function Header() {
   const { user, isAuthenticated, logout } = useAuth();
   const { toggle, isCollapsed, toggleCollapsed } = useSidebarStore();
-  const pathname = usePathname();
 
   return (
     <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40 w-full border-b backdrop-blur">

@@ -2,20 +2,18 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui";
-import type { ActionRequest, ReviewConfig, Decision } from "@/types";
+import type { ActionRequest, Decision } from "@/types";
 import { Wrench, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ToolApprovalDialogProps {
   actionRequests: ActionRequest[];
-  reviewConfigs: ReviewConfig[];
   onDecisions: (decisions: Decision[]) => void;
   disabled?: boolean;
 }
 
 export function ToolApprovalDialog({
   actionRequests,
-  reviewConfigs,
   onDecisions,
   disabled = false,
 }: ToolApprovalDialogProps) {

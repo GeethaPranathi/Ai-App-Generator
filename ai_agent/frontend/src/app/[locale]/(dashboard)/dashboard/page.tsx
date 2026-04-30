@@ -2,24 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, CardHeader, CardTitle, CardContent, Button, Skeleton, Badge } from "@/components/ui";
+import { Card, CardContent, Button, Badge } from "@/components/ui";
 import { apiClient } from "@/lib/api-client";
 import { useAuth } from "@/hooks";
 import { ROUTES, BACKEND_URL } from "@/lib/constants";
 import type { HealthResponse } from "@/types";
 import {
-  CheckCircle,
-  XCircle,
   User,
   ArrowRight,
   MessageSquare,
   Database,
-  Settings,
   Activity,
-  ExternalLink,
   BookOpen,
-  Star,
-  List,
 } from "lucide-react";
 import { listCollections, getCollectionInfo } from "@/lib/rag-api";
 
@@ -32,21 +26,16 @@ function getGreeting(): string {
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [healthLoading, setHealthLoading] = useState(true);
-  const [healthError, setHealthError] = useState(false);
   const [ragStats, setRagStats] = useState<{ collections: number; vectors: number } | null>(null);
 
   useEffect(() => {
     const checkHealth = async () => {
       try {
-        const data = await apiClient.get<HealthResponse>("/health");
-        setHealth(data);
-        setHealthError(false);
+        await apiClient.get<HealthResponse>("/health");
       } catch {
-        setHealthError(true);
+        // ignore
       } finally {
-        setHealthLoading(false);
+        // ignore
       }
     };
 

@@ -13,7 +13,7 @@ import { Button, Card, CardContent, Input, Badge, Skeleton, Spinner, Label, Swit
 } from "@/components/ui";
 import {
   Database, Search, Trash2, FileText, Plus, Upload, FolderOpen,
-  CheckCircle, XCircle, ChevronLeft, Download, Eye, RefreshCw,
+  CheckCircle, XCircle, ChevronLeft, Eye, RefreshCw,
 } from "lucide-react";
 import {
   listCollections, getCollectionInfo, createCollection, deleteCollection,

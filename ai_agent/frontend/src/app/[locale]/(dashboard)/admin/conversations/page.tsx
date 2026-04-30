@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ChevronLeft, ChevronRight, MessageSquare, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ const PAGE_SIZE = 50;
 
 export default function AdminConversationsPage() {
   const t = useTranslations("admin");
-  const router = useRouter();
+
   const {
     conversations,
     conversationsTotal,

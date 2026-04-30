@@ -10,8 +10,7 @@ interface MessageListProps {
 export function MessageList({ messages }: MessageListProps) {
   // Calculate group positions for timeline connector
   const getGroupPosition = (
-    message: ChatMessage,
-    index: number
+    message: ChatMessage
   ): "first" | "middle" | "last" | "single" | undefined => {
     if (!message.groupId) return undefined;
 
@@ -26,11 +25,11 @@ export function MessageList({ messages }: MessageListProps) {
 
   return (
     <div className="space-y-0">
-      {messages.map((message, index) => (
+      {messages.map((message) => (
         <MessageItem
           key={message.id}
           message={message}
-          groupPosition={getGroupPosition(message, index)}
+          groupPosition={getGroupPosition(message)}
         />
       ))}
     </div>

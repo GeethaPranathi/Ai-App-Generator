@@ -21,7 +21,7 @@ function AuthenticatedChatContainer() {
   const { fetchConversations } = useConversations();
   const prevConversationIdRef = useRef<string | null | undefined>(undefined);
 
-  const handleConversationCreated = useCallback((conversationId: string) => {
+  const handleConversationCreated = useCallback(() => {
     fetchConversations();
   }, [fetchConversations]);
 
