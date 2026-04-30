@@ -1,0 +1,5 @@
+This is a test document for the AI App Generator RAG system. 
+It contains information about the project's capabilities.
+The project supports PydanticAI, LangChain, and other frameworks.
+It can ingest PDFs, DOCX, and TXT files.
+The vector store used in this setup is ChromaDB.

@@ -1,0 +1,72 @@
+
+# Production configuration
+# without reverse proxy (ports exposed directly)
+#
+# Usage:
+#   1. Copy .env.prod.example to .env.prod and fill in values:
+#      cp .env.prod.example .env.prod
+#   2. Run: docker-compose -f docker-compose.prod.yml up -d
+
+services:
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai_agent_backend
+    volumes:
+      - media_data:/app/media
+      - sqlite_data:/app/data
+      - chroma_data:/app/chroma_data
+    env_file:
+      - .env.prod
+      - ./backend/.env
+    environment:
+      - DEBUG=false
+      - ENVIRONMENT=production
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    networks:
+      - backend-internal
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai_agent_frontend
+    environment:
+      - NODE_ENV=production
+      - BACKEND_URL=http://app:8000
+      - BACKEND_WS_URL=ws://app:8000
+    networks:
+      - backend-internal
+    ports:
+      - "3000:3000"
+    depends_on:
+      - app
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  backend-internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  media_data:
+  sqlite_data:
+  chroma_data:
