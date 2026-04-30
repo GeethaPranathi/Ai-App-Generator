@@ -228,7 +228,6 @@ function ChatUI({
         <div className="px-4 pb-4 sm:px-8">
           <ToolApprovalDialog
             actionRequests={pendingApproval.actionRequests}
-            reviewConfigs={pendingApproval.reviewConfigs}
             onDecisions={onResumeDecisions}
             disabled={!isConnected}
           />
